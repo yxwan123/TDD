@@ -1,0 +1,4 @@
+{"app_name":"counter","description":"Counter app","defect":"Increment button handler is broken","test_cases":[
+{"test_id":"TC-01","feature":"Increment counter","steps":["Navigate to the app","Click the 'Increment' button","Click the 'Increment' button","Click the 'Increment' button"],"expected":"The counter display shows '3'","expected_verdict_correct":"pass","expected_verdict_broken":"fail"},
+{"test_id":"TC-02","feature":"Decrement counter","steps":["Navigate to the app","Click the 'Decrement' button"],"expected":"The counter display shows '-1'","expected_verdict_correct":"pass","expected_verdict_broken":"pass"}
+]}

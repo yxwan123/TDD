@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            padding-top: 60px;
+        }
+
+        .calculator {
+            background: #333;
+            border-radius: 10px;
+            padding: 20px;
+            width: 280px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        #display {
+            width: 100%;
+            height: 50px;
+            background: #222;
+            color: #0f0;
+            border: none;
+            border-radius: 6px;
+            font-size: 24px;
+            text-align: right;
+            padding: 0 12px;
+            margin-bottom: 15px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 15px;
+            font-size: 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background-color: #555;
+            color: #fff;
+            transition: background-color 0.15s;
+        }
+
+        .btn:hover {
+            background-color: #666;
+        }
+
+        .btn.operator {
+            background-color: #f39c12;
+            color: #fff;
+        }
+
+        .btn.operator:hover {
+            background-color: #e67e22;
+        }
+
+        .btn.equals {
+            background-color: #27ae60;
+            color: #fff;
+        }
+
+        .btn.equals:hover {
+            background-color: #219a52;
+        }
+
+        .btn.clear {
+            background-color: #e74c3c;
+            color: #fff;
+        }
+
+        .btn.clear:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h1>Calculator</h1>
+        <input type="text" id="display" readonly value="0" aria-label="Calculator display">
+        <div class="buttons">
+            <button class="btn" data-value="7" aria-label="7">7</button>
+            <button class="btn" data-value="8" aria-label="8">8</button>
+            <button class="btn" data-value="9" aria-label="9">9</button>
+            <button class="btn operator" data-value="/" aria-label="Divide">/</button>
+
+            <button class="btn" data-value="4" aria-label="4">4</button>
+            <button class="btn" data-value="5" aria-label="5">5</button>
+            <button class="btn" data-value="6" aria-label="6">6</button>
+            <button class="btn operator" data-value="*" aria-label="Multiply">*</button>
+
+            <button class="btn" data-value="1" aria-label="1">1</button>
+            <button class="btn" data-value="2" aria-label="2">2</button>
+            <button class="btn" data-value="3" aria-label="3">3</button>
+            <button class="btn operator" data-value="-" aria-label="Subtract">-</button>
+
+            <button class="btn" data-value="0" aria-label="0">0</button>
+            <button class="btn clear" data-value="C" aria-label="Clear">C</button>
+            <button class="btn equals" data-value="=" aria-label="Equals">=</button>
+            <button class="btn operator" data-value="+" aria-label="Add">+</button>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById('display');
+        let currentValue = '';
+        let previousValue = '';
+        let operator = null;
+        let resetNext = false;
+
+        function calculate(a, op, b) {
+            a = parseFloat(a);
+            b = parseFloat(b);
+            switch (op) {
+                /* DEFECT: Addition performs subtraction instead */
+                case '+': return a - b;
+                case '-': return a - b;
+                case '*': return a * b;
+                case '/': return b !== 0 ? a / b : 'Error';
+                default: return b;
+            }
+        }
+
+        document.querySelectorAll('.btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const value = this.getAttribute('data-value');
+
+                if (value === 'C') {
+                    currentValue = '';
+                    previousValue = '';
+                    operator = null;
+                    resetNext = false;
+                    display.value = '0';
+                    return;
+                }
+
+                if (value === '=') {
+                    if (previousValue && operator && currentValue) {
+                        const result = calculate(previousValue, operator, currentValue);
+                        display.value = result;
+                        currentValue = String(result);
+                        previousValue = '';
+                        operator = null;
+                        resetNext = true;
+                    }
+                    return;
+                }
+
+                if (['+', '-', '*', '/'].includes(value)) {
+                    if (currentValue) {
+                        if (previousValue && operator) {
+                            const result = calculate(previousValue, operator, currentValue);
+                            display.value = result;
+                            previousValue = String(result);
+                        } else {
+                            previousValue = currentValue;
+                        }
+                        currentValue = '';
+                    }
+                    operator = value;
+                    resetNext = false;
+                    return;
+                }
+
+                if (resetNext) {
+                    currentValue = '';
+                    resetNext = false;
+                }
+
+                currentValue += value;
+                display.value = currentValue;
+            });
+        });
+    </script>
+</body>
+</html>

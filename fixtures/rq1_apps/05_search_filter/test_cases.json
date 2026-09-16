@@ -1,0 +1,4 @@
+{"app_name":"search_filter","description":"Search filter list","defect":"Search input event handler removed","test_cases":[
+{"test_id":"TC-01","feature":"Filter items","steps":["Navigate to the app","Fill 'apple' in the search input field"],"expected":"Only 'Apple' is visible in the list, other items are hidden","expected_verdict_correct":"pass","expected_verdict_broken":"fail"},
+{"test_id":"TC-02","feature":"All items visible initially","steps":["Navigate to the app"],"expected":"All fruit items (Apple, Banana, Cherry, etc.) are visible in the list","expected_verdict_correct":"pass","expected_verdict_broken":"pass"}
+]}

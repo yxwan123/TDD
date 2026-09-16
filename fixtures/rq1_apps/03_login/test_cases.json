@@ -1,0 +1,4 @@
+{"app_name":"login","description":"Login form","defect":"Login button onclick handler removed","test_cases":[
+{"test_id":"TC-01","feature":"Successful login","steps":["Navigate to the app","Fill 'testuser@example.com' in the email field","Fill 'Test@1234' in the password field","Click the 'Login' button"],"expected":"A welcome message containing 'Welcome' is displayed","expected_verdict_correct":"pass","expected_verdict_broken":"fail"},
+{"test_id":"TC-02","feature":"Form fields present","steps":["Navigate to the app"],"expected":"The page contains an email input field, a password input field, and a Login button","expected_verdict_correct":"pass","expected_verdict_broken":"pass"}
+]}

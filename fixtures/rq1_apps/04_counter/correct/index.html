@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            padding-top: 80px;
+        }
+
+        .container {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            width: 350px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+            color: #333;
+            font-size: 22px;
+        }
+
+        #counter-display {
+            font-size: 64px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            color: #fff;
+            font-weight: bold;
+            transition: background-color 0.15s;
+        }
+
+        #increment-btn {
+            background-color: #27ae60;
+        }
+
+        #increment-btn:hover {
+            background-color: #219a52;
+        }
+
+        #decrement-btn {
+            background-color: #e74c3c;
+        }
+
+        #decrement-btn:hover {
+            background-color: #c0392b;
+        }
+
+        #reset-btn {
+            background-color: #7f8c8d;
+        }
+
+        #reset-btn:hover {
+            background-color: #6c7a7b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Counter</h1>
+        <div id="counter-display" aria-label="Counter display" aria-live="polite">0</div>
+        <div class="button-group">
+            <button class="btn" id="decrement-btn" aria-label="Decrement">- Decrement</button>
+            <button class="btn" id="reset-btn" aria-label="Reset">Reset</button>
+            <button class="btn" id="increment-btn" aria-label="Increment">+ Increment</button>
+        </div>
+    </div>
+
+    <script>
+        let count = 0;
+        const display = document.getElementById('counter-display');
+        const incrementBtn = document.getElementById('increment-btn');
+        const decrementBtn = document.getElementById('decrement-btn');
+        const resetBtn = document.getElementById('reset-btn');
+
+        function updateDisplay() {
+            display.textContent = count;
+        }
+
+        incrementBtn.addEventListener('click', function () {
+            count++;
+            updateDisplay();
+        });
+
+        decrementBtn.addEventListener('click', function () {
+            count--;
+            updateDisplay();
+        });
+
+        resetBtn.addEventListener('click', function () {
+            count = 0;
+            updateDisplay();
+        });
+    </script>
+</body>
+</html>

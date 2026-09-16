@@ -1,0 +1,4 @@
+{"app_name":"tabs","description":"Tab navigation","defect":"Tab 2 click handler removed","test_cases":[
+{"test_id":"TC-01","feature":"Switch to Tab 2","steps":["Navigate to the app","Click 'Tab 2'"],"expected":"Tab 2 content is visible and Tab 1 content is hidden","expected_verdict_correct":"pass","expected_verdict_broken":"fail"},
+{"test_id":"TC-02","feature":"Tab 1 visible by default","steps":["Navigate to the app"],"expected":"Tab 1 content is visible by default","expected_verdict_correct":"pass","expected_verdict_broken":"pass"}
+]}

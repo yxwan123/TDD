@@ -1,0 +1,4 @@
+{"app_name":"color_picker","description":"Color picker with preview","defect":"Preview box background update disabled","test_cases":[
+{"test_id":"TC-01","feature":"Select red color","steps":["Navigate to the app","Click the 'Red' button"],"expected":"The preview box background changes to red","expected_verdict_correct":"pass","expected_verdict_broken":"fail"},
+{"test_id":"TC-02","feature":"Color buttons present","steps":["Navigate to the app"],"expected":"Buttons for Red, Green, Blue, and Yellow colors are visible","expected_verdict_correct":"pass","expected_verdict_broken":"pass"}
+]}

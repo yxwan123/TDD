@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabs</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            padding-top: 60px;
+        }
+
+        .container {
+            width: 500px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 20px;
+            font-size: 1.4rem;
+            color: #333;
+            border-bottom: 1px solid #eee;
+        }
+
+        .tab-buttons {
+            display: flex;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 12px 16px;
+            border: none;
+            background: #f5f5f5;
+            font-size: 1rem;
+            cursor: pointer;
+            color: #555;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .tab-button:hover {
+            background: #e8e8e8;
+        }
+
+        .tab-button.active {
+            background: #fff;
+            color: #1a73e8;
+            border-bottom: 3px solid #1a73e8;
+            font-weight: bold;
+        }
+
+        .tab-panel {
+            display: none;
+            padding: 24px;
+            min-height: 150px;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .tab-panel h2 {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .tab-panel p {
+            color: #666;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tab Navigation</h1>
+
+        <div class="tab-buttons" role="tablist">
+            <button class="tab-button active" id="tab-btn-1" role="tab" aria-selected="true" aria-controls="panel-1">Tab 1</button>
+            <button class="tab-button" id="tab-btn-2" role="tab" aria-selected="false" aria-controls="panel-2">Tab 2</button>
+            <button class="tab-button" id="tab-btn-3" role="tab" aria-selected="false" aria-controls="panel-3">Tab 3</button>
+        </div>
+
+        <div class="tab-panel active" id="panel-1" role="tabpanel" aria-labelledby="tab-btn-1">
+            <h2>Tab 1 Content</h2>
+            <p>This is the content for the first tab. It is displayed by default when the page loads. You can switch between tabs by clicking the buttons above.</p>
+        </div>
+
+        <div class="tab-panel" id="panel-2" role="tabpanel" aria-labelledby="tab-btn-2">
+            <h2>Tab 2 Content</h2>
+            <p>This is the content for the second tab. It covers a different topic. Each tab panel contains its own unique content that is shown when selected.</p>
+        </div>
+
+        <div class="tab-panel" id="panel-3" role="tabpanel" aria-labelledby="tab-btn-3">
+            <h2>Tab 3 Content</h2>
+            <p>This is the content for the third tab. It provides additional information. The tab interface allows easy navigation between sections.</p>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabNumber) {
+            // Remove active class from all buttons and panels
+            document.querySelectorAll('.tab-button').forEach(function(btn) {
+                btn.classList.remove('active');
+                btn.setAttribute('aria-selected', 'false');
+            });
+            document.querySelectorAll('.tab-panel').forEach(function(panel) {
+                panel.classList.remove('active');
+            });
+
+            // Activate selected tab button and panel
+            var button = document.getElementById('tab-btn-' + tabNumber);
+            var panel = document.getElementById('panel-' + tabNumber);
+            button.classList.add('active');
+            button.setAttribute('aria-selected', 'true');
+            panel.classList.add('active');
+        }
+
+        document.getElementById('tab-btn-1').addEventListener('click', function() {
+            switchTab(1);
+        });
+
+        document.getElementById('tab-btn-2').addEventListener('click', function() {
+            switchTab(2);
+        });
+
+        document.getElementById('tab-btn-3').addEventListener('click', function() {
+            switchTab(3);
+        });
+    </script>
+</body>
+</html>

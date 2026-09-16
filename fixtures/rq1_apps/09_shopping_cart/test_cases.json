@@ -1,0 +1,4 @@
+{"app_name":"shopping_cart","description":"Shopping cart","defect":"Total price does not update when items added","test_cases":[
+{"test_id":"TC-01","feature":"Add item to cart","steps":["Navigate to the app","Click the 'Add to Cart' button next to 'Widget'"],"expected":"'Widget' appears in the cart and the total shows '$10'","expected_verdict_correct":"pass","expected_verdict_broken":"fail"},
+{"test_id":"TC-02","feature":"Products displayed","steps":["Navigate to the app"],"expected":"Three products (Widget, Gadget, Doohickey) are displayed with prices and Add to Cart buttons","expected_verdict_correct":"pass","expected_verdict_broken":"pass"}
+]}

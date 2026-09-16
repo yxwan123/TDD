@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Picker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            padding-top: 60px;
+        }
+
+        .container {
+            width: 460px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.4rem;
+            color: #333;
+            margin-bottom: 24px;
+        }
+
+        .color-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .color-btn {
+            padding: 10px 20px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            background: #fff;
+            color: #333;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .color-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        #btn-red { border-color: #e74c3c; color: #e74c3c; }
+        #btn-green { border-color: #27ae60; color: #27ae60; }
+        #btn-blue { border-color: #2980b9; color: #2980b9; }
+        #btn-yellow { border-color: #f1c40f; color: #b7950b; }
+
+        .preview-label {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        #preview-box {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            border-radius: 12px;
+            border: 2px solid #ddd;
+            background-color: #ecf0f1;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #color-label {
+            font-size: 1rem;
+            color: #666;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Color Picker</h1>
+
+        <div class="color-buttons">
+            <button class="color-btn" id="btn-red">Red</button>
+            <button class="color-btn" id="btn-green">Green</button>
+            <button class="color-btn" id="btn-blue">Blue</button>
+            <button class="color-btn" id="btn-yellow">Yellow</button>
+        </div>
+
+        <p class="preview-label">Preview</p>
+        <div id="preview-box"></div>
+        <p id="color-label">No color selected</p>
+    </div>
+
+    <script>
+        var colors = {
+            'red': '#e74c3c',
+            'green': '#27ae60',
+            'blue': '#2980b9',
+            'yellow': '#f1c40f'
+        };
+
+        function selectColor(colorName) {
+            var previewBox = document.getElementById('preview-box');
+            var colorLabel = document.getElementById('color-label');
+
+            // BUG: Preview box background update is commented out
+            // previewBox.style.backgroundColor = colors[colorName];
+            colorLabel.textContent = 'Selected: ' + colorName.charAt(0).toUpperCase() + colorName.slice(1);
+        }
+
+        document.getElementById('btn-red').addEventListener('click', function() {
+            selectColor('red');
+        });
+
+        document.getElementById('btn-green').addEventListener('click', function() {
+            selectColor('green');
+        });
+
+        document.getElementById('btn-blue').addEventListener('click', function() {
+            selectColor('blue');
+        });
+
+        document.getElementById('btn-yellow').addEventListener('click', function() {
+            selectColor('yellow');
+        });
+    </script>
+</body>
+</html>

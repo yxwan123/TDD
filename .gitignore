@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.DS_Store
+key.txt
+
+# Experiment output: large, and specific to your machine.
+runs/
+node_modules/

@@ -1,0 +1,11 @@
+127.0.0.1 - - [15/Sep/2026 19:37:14] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [15/Sep/2026 19:37:14] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [15/Sep/2026 19:37:24] code 404, message File not found
+127.0.0.1 - - [15/Sep/2026 19:37:24] "GET /register HTTP/1.1" 404 -
+127.0.0.1 - - [15/Sep/2026 19:37:28] code 404, message File not found
+127.0.0.1 - - [15/Sep/2026 19:37:28] "GET /register HTTP/1.1" 404 -
+127.0.0.1 - - [15/Sep/2026 19:37:33] code 404, message File not found
+127.0.0.1 - - [15/Sep/2026 19:37:33] "GET /register HTTP/1.1" 404 -
+127.0.0.1 - - [15/Sep/2026 19:37:38] code 404, message File not found
+127.0.0.1 - - [15/Sep/2026 19:37:38] "GET /register HTTP/1.1" 404 -
+127.0.0.1 - - [15/Sep/2026 19:37:46] "GET / HTTP/1.1" 200 -

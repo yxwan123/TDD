@@ -1,0 +1,4 @@
+{"app_name":"registration","description":"Registration form","defect":"Register button does not show confirmation","test_cases":[
+{"test_id":"TC-01","feature":"Successful registration","steps":["Navigate to the app","Fill 'Test User' in the name field","Fill 'testuser@example.com' in the email field","Fill 'Test@1234' in the password field","Click the 'Register' button"],"expected":"A confirmation message containing 'Registration successful' is displayed","expected_verdict_correct":"pass","expected_verdict_broken":"fail"},
+{"test_id":"TC-02","feature":"Form fields present","steps":["Navigate to the app"],"expected":"The page contains name, email, and password input fields and a Register button","expected_verdict_correct":"pass","expected_verdict_broken":"pass"}
+]}

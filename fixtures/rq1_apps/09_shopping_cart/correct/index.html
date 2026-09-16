@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            padding-top: 40px;
+        }
+
+        .container {
+            width: 520px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 1.4rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 1.1rem;
+            color: #333;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product-list {
+            margin-bottom: 24px;
+        }
+
+        .product-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .product-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .product-name {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .product-price {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .add-to-cart-btn {
+            padding: 8px 16px;
+            background: #1a73e8;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #1557b0;
+        }
+
+        .cart-section {
+            background: #fafafa;
+            border-radius: 6px;
+            padding: 16px;
+            border: 1px solid #e0e0e0;
+        }
+
+        #cart-items {
+            list-style: none;
+            margin-bottom: 12px;
+        }
+
+        #cart-items li {
+            padding: 6px 0;
+            color: #555;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-empty {
+            color: #999;
+            font-style: italic;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #333;
+            padding-top: 8px;
+            border-top: 2px solid #ddd;
+        }
+
+        #cart-total-amount {
+            color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Shopping Cart</h1>
+
+        <div class="product-list">
+            <h2>Products</h2>
+
+            <div class="product-item">
+                <div class="product-info">
+                    <span class="product-name">Widget</span>
+                    <span class="product-price">$10</span>
+                </div>
+                <button class="add-to-cart-btn" id="add-widget" data-name="Widget" data-price="10">Add to Cart</button>
+            </div>
+
+            <div class="product-item">
+                <div class="product-info">
+                    <span class="product-name">Gadget</span>
+                    <span class="product-price">$25</span>
+                </div>
+                <button class="add-to-cart-btn" id="add-gadget" data-name="Gadget" data-price="25">Add to Cart</button>
+            </div>
+
+            <div class="product-item">
+                <div class="product-info">
+                    <span class="product-name">Doohickey</span>
+                    <span class="product-price">$15</span>
+                </div>
+                <button class="add-to-cart-btn" id="add-doohickey" data-name="Doohickey" data-price="15">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="cart-section">
+            <h2>Cart</h2>
+            <ul id="cart-items">
+                <li class="cart-empty" id="cart-empty-msg">Your cart is empty.</li>
+            </ul>
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-amount">$0</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var cart = [];
+        var total = 0;
+
+        function addToCart(name, price) {
+            cart.push({ name: name, price: price });
+            total += price;
+            renderCart();
+        }
+
+        function renderCart() {
+            var cartList = document.getElementById('cart-items');
+            var emptyMsg = document.getElementById('cart-empty-msg');
+            var totalDisplay = document.getElementById('cart-total-amount');
+
+            cartList.innerHTML = '';
+
+            if (cart.length === 0) {
+                var li = document.createElement('li');
+                li.className = 'cart-empty';
+                li.id = 'cart-empty-msg';
+                li.textContent = 'Your cart is empty.';
+                cartList.appendChild(li);
+            } else {
+                cart.forEach(function(item) {
+                    var li = document.createElement('li');
+                    li.textContent = item.name + ' - $' + item.price;
+                    cartList.appendChild(li);
+                });
+            }
+
+            totalDisplay.textContent = '$' + total;
+        }
+
+        document.getElementById('add-widget').addEventListener('click', function() {
+            addToCart('Widget', 10);
+        });
+
+        document.getElementById('add-gadget').addEventListener('click', function() {
+            addToCart('Gadget', 25);
+        });
+
+        document.getElementById('add-doohickey').addEventListener('click', function() {
+            addToCart('Doohickey', 15);
+        });
+    </script>
+</body>
+</html>

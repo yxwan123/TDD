@@ -1,0 +1,4 @@
+{"app_name":"accordion","description":"FAQ accordion","defect":"First question toggle handler removed","test_cases":[
+{"test_id":"TC-01","feature":"Expand first question","steps":["Navigate to the app","Click the first question 'What is this app?'"],"expected":"The answer to the first question becomes visible","expected_verdict_correct":"pass","expected_verdict_broken":"fail"},
+{"test_id":"TC-02","feature":"Expand second question","steps":["Navigate to the app","Click the second question 'How does it work?'"],"expected":"The answer to the second question becomes visible","expected_verdict_correct":"pass","expected_verdict_broken":"pass"}
+]}

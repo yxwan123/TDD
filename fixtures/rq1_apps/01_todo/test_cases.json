@@ -1,0 +1,4 @@
+{"app_name":"todo","description":"Todo list app","defect":"Add button removed from HTML","test_cases":[
+{"test_id":"TC-01","feature":"Add a task","steps":["Navigate to the app","Fill 'Buy milk' in the task input field","Click the 'Add' button"],"expected":"Task 'Buy milk' appears in the task list below","expected_verdict_correct":"pass","expected_verdict_broken":"fail"},
+{"test_id":"TC-02","feature":"Multiple tasks","steps":["Navigate to the app","Fill 'Task A' in the task input field","Click the 'Add' button","Fill 'Task B' in the task input field","Click the 'Add' button"],"expected":"Both 'Task A' and 'Task B' appear in the task list","expected_verdict_correct":"pass","expected_verdict_broken":"fail"}
+]}

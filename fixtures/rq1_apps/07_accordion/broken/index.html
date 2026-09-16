@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ Accordion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            padding-top: 60px;
+        }
+
+        .container {
+            width: 520px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 1.4rem;
+            color: #333;
+            margin-bottom: 24px;
+        }
+
+        .accordion-item {
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .accordion-question {
+            width: 100%;
+            padding: 14px 18px;
+            border: none;
+            background: #fafafa;
+            font-size: 1rem;
+            text-align: left;
+            cursor: pointer;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .accordion-question:hover {
+            background: #f0f0f0;
+        }
+
+        .accordion-question .icon {
+            font-size: 1.2rem;
+            color: #888;
+            transition: transform 0.2s;
+        }
+
+        .accordion-question.open .icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-answer {
+            display: none;
+            padding: 14px 18px;
+            color: #555;
+            line-height: 1.6;
+            border-top: 1px solid #e0e0e0;
+            background: #fff;
+        }
+
+        .accordion-answer.visible {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Frequently Asked Questions</h1>
+
+        <div class="accordion-item">
+            <button class="accordion-question" id="question-1" aria-expanded="false" aria-controls="answer-1">
+                <span>What is this app?</span>
+                <span class="icon">&#9660;</span>
+            </button>
+            <div class="accordion-answer" id="answer-1" role="region" aria-labelledby="question-1">
+                This app is a simple FAQ accordion component. It allows users to expand and collapse answers to frequently asked questions by clicking on each question.
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <button class="accordion-question" id="question-2" aria-expanded="false" aria-controls="answer-2">
+                <span>How does it work?</span>
+                <span class="icon">&#9660;</span>
+            </button>
+            <div class="accordion-answer" id="answer-2" role="region" aria-labelledby="question-2">
+                Click on any question to toggle its answer. The answer will slide open if it is closed, or close if it is already open. Each question operates independently.
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <button class="accordion-question" id="question-3" aria-expanded="false" aria-controls="answer-3">
+                <span>Is it accessible?</span>
+                <span class="icon">&#9660;</span>
+            </button>
+            <div class="accordion-answer" id="answer-3" role="region" aria-labelledby="question-3">
+                Yes, this accordion uses proper ARIA attributes and semantic HTML to ensure it is accessible to screen readers and keyboard navigation.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAccordion(questionId, answerId) {
+            var question = document.getElementById(questionId);
+            var answer = document.getElementById(answerId);
+            var isOpen = answer.classList.contains('visible');
+
+            if (isOpen) {
+                answer.classList.remove('visible');
+                question.classList.remove('open');
+                question.setAttribute('aria-expanded', 'false');
+            } else {
+                answer.classList.add('visible');
+                question.classList.add('open');
+                question.setAttribute('aria-expanded', 'true');
+            }
+        }
+
+        // BUG: First question's toggle handler removed
+        // document.getElementById('question-1').addEventListener('click', function() {
+        //     toggleAccordion('question-1', 'answer-1');
+        // });
+
+        document.getElementById('question-2').addEventListener('click', function() {
+            toggleAccordion('question-2', 'answer-2');
+        });
+
+        document.getElementById('question-3').addEventListener('click', function() {
+            toggleAccordion('question-3', 'answer-3');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+{"app_name":"calculator","description":"Basic calculator","defect":"Addition performs subtraction instead","test_cases":[
+{"test_id":"TC-01","feature":"Addition","steps":["Navigate to the app","Click button '5'","Click button '+'","Click button '3'","Click button '='"],"expected":"The display shows '8'","expected_verdict_correct":"pass","expected_verdict_broken":"fail"},
+{"test_id":"TC-02","feature":"Subtraction","steps":["Navigate to the app","Click button '9'","Click button '-'","Click button '4'","Click button '='"],"expected":"The display shows '5'","expected_verdict_correct":"pass","expected_verdict_broken":"pass"}
+]}
